@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard Mua Buff TikTok — Admin Pro Panel 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2563eb; --blue-2:#1d4ed8; --green:#16a34a; --orange:#f59e0b; --red:#ef4444;
+  --muted:#6b7280; --bg:#f6f9fc; --card:#ffffff; --radius:14px; --shadow-1:0 8px 24px rgba(15,23,42,0.08);
+  --max-w:1100px;
+  --admin-bg:#071127; --admin-surface:#0f1724; --admin-accent:#0ea5e9;
+}
+/* basic */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background:linear-gradient(180deg,#f7fbff 0%,var(--bg) 100%);color:#071233;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+header{
+  background:linear-gradient(90deg,var(--blue),var(--blue-2));
+  color:#fff;padding:18px;text-align:center;font-weight:700;font-size:20px;
+  box-shadow:0 8px 30px rgba(37,99,235,0.12);position:sticky;top:0;z-index:200;
+}
+main{max-width:var(--max-w);margin:26px auto;padding:0 18px}
+/* loader */
+#loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.04);z-index:9999;backdrop-filter:blur(4px)}
+.loader-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 18px 50px rgba(15,23,42,0.12);display:flex;gap:12px;align-items:center}
+.logo-anim{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:var(--card);background:linear-gradient(135deg,var(--blue),var(--blue-2));box-shadow:0 6px 18px rgba(37,99,235,0.22)}
+
+/* cards */
+.card{background:linear-gradient(180deg,var(--card),#fbfdff);border-radius:var(--radius);box-shadow:var(--shadow-1);padding:18px;margin-bottom:18px;transition:transform .28s}
+.card:hover{transform:translateY(-6px)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+label{display:block;font-weight:700;color:#0b1324;margin-bottom:6px}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid #e6eef8;background:transparent;font-size:14px}
+button{appearance:none;border:0;padding:10px 14px;border-radius:10px;background:linear-gradient(180deg,var(--blue),var(--blue-2));color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--blue);border:1px solid rgba(37,99,235,0.12);box-shadow:none}
+.small{font-size:13px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* service grid */
+.service-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
+.service-card{background:linear-gradient(180deg,#fff,#fbfdff);padding:14px;border-radius:12px;box-shadow:0 8px 26px rgba(15,23,42,0.04);text-align:center;cursor:pointer}
+.service-card h4{margin:10px 0 6px;font-size:15px}
+.service-card p{margin:0;font-weight:800;color:#0b1324}
+.service-emoji{font-size:26px}
+
+/* history */
+#historyArea{margin-top:12px;max-height:520px;overflow:auto}
+.history-card{background:#fff;padding:10px;border-radius:10px;margin-bottom:10px;box-shadow:0 8px 20px rgba(2,6,23,0.04)}
+
+/* alert */
+#alertBox{position:fixed;right:22px;bottom:22px;padding:12px 16px;border-radius:10px;color:#fff;font-weight:700;display:none;z-index:4000}
+
+/* ---------------------------
+   Admin Panel (dark) styles
+   --------------------------- */
+#adminPanel{
+  display:none;min-height:60vh;padding-bottom:60px;
+  background:linear-gradient(180deg,var(--admin-bg),#071028);border-radius:12px;padding:18px;color:#e6eef8;margin-top:12px;
+  box-shadow:0 20px 60px rgba(2,6,23,0.45);
+}
+.admin-top{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.admin-brand{display:flex;align-items:center;gap:12px}
+.admin-logo{
+  width:56px;height:56px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#ffd166,#ff7b7b);color:#081018;font-weight:800;font-size:18px;box-shadow:0 8px 30px rgba(255,123,123,0.12)
+}
+.admin-title{font-weight:800;font-size:18px}
+.admin-actions{display:flex;gap:10px;align-items:center}
+.admin-grid{display:grid;grid-template-columns:1fr 420px;gap:18px;margin-top:16px}
+.admin-card{background:linear-gradient(180deg,var(--admin-surface),#081226);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:10px 8px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.03);font-size:13px}
+.table th{font-weight:700;color:#cfefff}
+.user-row{cursor:default}
+.action-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:6px 8px;border-radius:8px;color:#e6eef8;cursor:pointer}
+
+/* responsive */
+@media(max-width:980px){
+  .admin-grid{grid-template-columns:1fr}
+  .row{flex-direction:column}
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="false">
+  <div class="loader-card">
+    <div class="logo-anim">DT</div>
+    <div>
+      <div style="font-weight:800">Dashboard TikTok — Admin Pro</div>
+      <div style="font-size:13px;color:#667085;margin-top:6px">Khởi tạo giao diện…</div>
+    </div>
+  </div>
+</div>
+
+<header>🛍️ Dashboard Mua Buff TikTok — Admin Pro Panel 2025</header>
+
+<main>
+  <!-- User Dashboard -->
+  <section class="card">
+    <h2 style="margin:0 0 8px">🔐 Đăng nhập</h2>
+    <div style="max-width:560px">
+      <label for="username">Tài khoản</label>
+      <input id="username" placeholder="Nhập tài khoản" autocomplete="username">
+      <label for="password">Mật khẩu</label>
+      <input id="password" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password">
+      <div class="row" style="margin-top:12px">
+        <button id="loginBtn">Đăng nhập</button>
+        <button id="logoutBtn" class="ghost">Đăng xuất</button>
+        <button id="goAdminBtn" class="ghost" style="display:none">Vào Quản trị</button>
+      </div>
+      <p id="loginMsg" class="small note"></p>
+    </div>
+  </section>
+
+  <div id="dashboard" style="display:none">
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <h3 style="margin:0 0 6px">👋 Xin chào <span id="userDisplay"></span> <span id="uidDisplay" class="small" style="color:#475569;font-weight:600"></span></h3>
+          <div style="margin-top:6px">Số dư: <strong id="balance">0₫</strong></div>
+          <div id="balanceBarContainer" style="margin-top:8px;background:#eef2ff;border-radius:10px;padding:3px;max-width:360px">
+            <div id="balanceBar" style="height:12px;width:0%;background:linear-gradient(90deg,#34d399,#60a5fa,#a78bfa);border-radius:8px"></div>
+          </div>
+          <div style="margin-top:8px"><span id="adminBadge" class="admin-badge" style="display:none;background:#ef4444;color:#fff;padding:6px 10px;border-radius:999px;font-weight:700">ADMIN</span>
+          <span id="vipBadge" class="vip-badge" style="display:none;background:#16a34a;color:#fff;padding:6px 10px;border-radius:999px;font-weight:700">VIP</span></div>
+        </div>
+        <div style="min-width:280px">
+          <label>📥 Nạp tiền bằng code</label>
+          <div class="row">
+            <input id="cardCode" placeholder="VD: CARD-20000-ABCDE">
+            <button id="topupBtn">Nạp</button>
+          </div>
+          <p class="note">Hệ thống trừ 10% phí. Mã ADMIN mở quyền Quản trị.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 style="margin:0 0 8px">🛒 Chọn dịch vụ</h3>
+      <div class="row" style="margin-bottom:12px">
+        <input id="searchService" placeholder="Tìm kiếm dịch vụ..." style="padding:10px;border-radius:10px;border:1px solid #e6eef8">
+        <button id="historyBtn" class="ghost">Lịch sử</button>
+        <button id="exportBtn" class="ghost">Xuất TXT</button>
+      </div>
+      <div class="service-grid" id="serviceGrid"></div>
+      <div id="historyArea" style="display:none"></div>
+    </section>
+  </div>
+
+  <!-- Admin Panel (dark) -->
+  <section id="adminPanel" aria-hidden="true">
+    <div class="admin-top">
+      <div class="admin-brand">
+        <div class="admin-logo">👑</div>
+        <div>
+          <div class="admin-title">👑 TikTok Admin Pro Panel 2025</div>
+          <div style="font-size:13px;color:#9fbfe6;margin-top:6px">Quản trị hệ thống — xem/sửa user, lịch sử, backup & restore</div>
+        </div>
+      </div>
+      <div class="admin-actions">
+        <input id="adminSearch" placeholder="Tìm user..." style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#dff4ff">
+        <button id="exportJsonBtn" class="action-btn">Xuất JSON</button>
+        <label for="importJson" class="action-btn" style="cursor:pointer">Import JSON</label>
+        <input type="file" id="importJson" accept="application/json" style="display:none">
+        <button id="resetAllBtn" class="action-btn" style="background:#7f1d1d">Reset toàn bộ</button>
+        <button id="backToDashBtn" class="action-btn">Thoát Quản trị</button>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+      <div class="admin-card">
+        <h4 style="margin:0 0 8px">📋 Danh sách user</h4>
+        <div style="overflow:auto;max-height:420px">
+          <table class="table" id="usersTable">
+            <thead>
+              <tr>
+                <th>Tài khoản</th><th>UID</th><th>Quyền</th><th>Số dư</th><th>Nạp</th><th>Mua</th><th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="usersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h4 style="margin:0 0 8px">Chi tiết (Xem & quản lý)</h4>
+        <div id="adminDetailArea">
+          <p class="small">Chọn 1 user từ bảng để xem chi tiết.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="alertBox"></div>
+
+  <footer style="text-align:center;color:#6b7280;margin:26px 0 60px;font-size:13px">© 2025 Dashboard — Thiết kế bởi GPT-5 Pro UI</footer>
+</main>
+
+<script>
+/* ===========================
+   Data model & Storage utils
+   =========================== */
+const STORAGE_KEY = 'vip_tiktok_users'; // stores object with username => userData
+const CURRENT_KEY = 'vip_tiktok_current'; // current logged-in username
+
+const CARD_CODES = {
+  "CARD-20000-G7K2P": 20000,
+  "CARD-ADMIN-QTVTB": "admin",
+  "CARD-VIP-KVCTB": "vip",
+  "CARD-20000-ABCDE": 20000,
+  "CARD-20000-1ZJS6": 20000
+};
+
+const PACKAGES = {
+  "🎬 View Video": [
+    ["View 1k", 1000, "🎬"],
+    ["View 5k", 4500, "🎬"],
+    ["View 10k", 9500, "🎬"],
+    ["View 50k", 45000, "🎬"],
+    ["View 100k", 80000, "🎬"]
+  ],
+  "❤️ Tym": [
+    ["Like 1k", 15000, "❤️"],
+    ["Like 5k", 70000, "❤️"],
+    ["Like 10k", 135000, "❤️"],
+    ["Like 50k", 650000, "❤️"]
+  ],
+  "👥 Follow": [
+    ["Follow 100", 10000, "👥"],
+    ["Follow 500", 45000, "👥"],
+    ["Follow 1k", 85000, "👥"],
+    ["Follow 5k", 400000, "👥"]
+  ],
+  "🎁 Engagement": [
+    ["Comment 100", 80000, "💬"],
+    ["Share 100", 70000, "🔗"]
+  ]
+};
+
+function loadAllUsers(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(atob(raw)) : {};
+  }catch(e){ return {}; }
+}
+function saveAllUsers(obj){
+  try{ localStorage.setItem(STORAGE_KEY, btoa(JSON.stringify(obj))); }catch(e){}
+}
+function setCurrentUser(username){
+  try{ localStorage.setItem(CURRENT_KEY, username); }catch(e){}
+}
+function getCurrentUser(){
+  return localStorage.getItem(CURRENT_KEY) || '';
+}
+function removeCurrentUser(){ localStorage.removeItem(CURRENT_KEY); }
+
+/* create or update user record when login */
+function ensureUserRecord(username,password){
+  const users = loadAllUsers();
+  if(!users[username]){
+    users[username] = {
+      user: username,
+      password: password,
+      uid: randomUID(),
+      balance: 0,
+      isAdmin: false,
+      isVIP: false,
+      usedCodes: [],
+      history: [],
+      stats: {naps:0, purchases:0},
+      createdAt: new Date().toISOString()
+    };
+    saveAllUsers(users);
+  } else {
+    // if password changed locally, update (note: not secure, but local-only)
+    users[username].password = password;
+    saveAllUsers(users);
+  }
+  setCurrentUser(username);
+  return users[username];
+}
+
+/* get & set current user object */
+function getCurrentUserObj(){
+  const u = getCurrentUser();
+  if(!u) return null;
+  const users = loadAllUsers();
+  return users[u] || null;
+}
+function saveCurrentUserObj(obj){
+  const users = loadAllUsers();
+  users[obj.user] = obj;
+  saveAllUsers(users);
+}
+
+/* utils */
+function randomUID(){
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let s="";
+  for(let i=0;i<5;i++) s+=chars[Math.floor(Math.random()*chars.length)];
+  return "UID-"+s;
+}
+function showAlert(msg,type='success'){
+  const box=document.getElementById('alertBox');
+  box.textContent = msg;
+  box.style.background = (type==='success') ? 'linear-gradient(90deg,#10b981,#059669)' : 'linear-gradient(90deg,#ef4444,#f97316)';
+  box.style.display='block';
+  clearTimeout(showAlert._t);
+  showAlert._t = setTimeout(()=>{ box.style.opacity='0'; setTimeout(()=>{box.style.display='none';box.style.opacity='1';},420); },2400);
+}
+
+/* safe escape */
+function esc(s){ return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+/* ===========================
+   UI updating: user dashboard
+   =========================== */
+function updateUserUI(){
+  const cur = getCurrentUserObj();
+  if(!cur) return;
+  document.getElementById('userDisplay').textContent = cur.user;
+  document.getElementById('uidDisplay').textContent = `(${cur.uid})`;
+  document.getElementById('balance').textContent = cur.balance.toLocaleString('vi-VN') + '₫';
+  document.getElementById('adminBadge').style.display = cur.isAdmin ? 'inline-block' : 'none';
+  document.getElementById('vipBadge').style.display = cur.isVIP ? 'inline-block' : 'none';
+  // balance bar percent
+  const MAX_BAL = 1000000;
+  const per = Math.min(cur.balance / MAX_BAL * 100, 100);
+  document.getElementById('balanceBar').style.width = per + '%';
+  // show go to admin button if admin
+  document.getElementById('goAdminBtn').style.display = cur.isAdmin ? 'inline-block' : 'none';
+}
+
+/* render services */
+function renderServices(filter=''){
+  const grid=document.getElementById('serviceGrid'); grid.innerHTML='';
+  Object.entries(PACKAGES).forEach(([grp,items])=>{
+    items.forEach(([name,price,icon])=>{
+      if(name.toLowerCase().includes(filter.toLowerCase())){
+        const card=document.createElement('div');
+        card.className='service-card';
+        card.style.borderTop = `4px solid ${grp.includes('View')?'#2563eb':grp.includes('Like')?'#ef4444':grp.includes('Follow')?'#f59e0b':'#16a34a'}`;
+        card.innerHTML=`<div class="service-emoji">${icon}</div><h4>${name}</h4><p>${price.toLocaleString('vi-VN')}₫</p>`;
+        card.onclick=()=>buyPackage({name,price});
+        grid.appendChild(card);
+      }
+    });
+  });
+}
+
+/* render history for current user */
+function renderHistory(){
+  const cur = getCurrentUserObj(); const a=document.getElementById('historyArea');
+  if(!cur || !cur.history || cur.history.length===0){ a.style.display='none'; a.innerHTML=''; return; }
+  let html='';
+  cur.history.slice().reverse().forEach(h=>{
+    html+=`<div class="history-card"><strong>${esc(h.name)}</strong> — ${h.price.toLocaleString('vi-VN')}₫<br><span class="small">${esc(h.time)}</span><br>🔗 ${esc(h.link)}</div>`;
+  });
+  a.innerHTML=html; a.style.display='block';
+}
+
+/* buy */
+function buyPackage(pkg){
+  if(!confirm(`Bạn có muốn mua ${pkg.name} với giá ${pkg.price.toLocaleString('vi-VN')}₫?`))return;
+  const link = prompt("Nhập link video / id / profile:");
+  if(!link){ showAlert('Hủy mua','fail'); return; }
+  const cur = getCurrentUserObj(); if(!cur) return;
+  let priceToPay = pkg.price;
+  if(cur.isVIP && !cur.isAdmin) priceToPay = Math.round(pkg.price*0.9);
+  if(cur.balance < priceToPay){ showAlert('Không đủ tiền','fail'); return; }
+  cur.balance -= priceToPay;
+  cur.history.push({...pkg,price:priceToPay,time:new Date().toLocaleString(),link});
+  cur.stats.purchases = (cur.stats.purchases||0) + 1;
+  saveCurrentUserObj(cur);
+  updateUserUI(); renderHistory();
+  showAlert(`✅ Đã mua ${pkg.name} — còn ${cur.balance.toLocaleString('vi-VN')}₫`,'success');
+}
+
+/* ===========================
+   Login / Logout / Topup
+   =========================== */
+document.getElementById('loginBtn').onclick = ()=>{
+  const u=document.getElementById('username').value.trim();
+  const p=document.getElementById('password').value.trim();
+  if(!u||!p){ showAlert('Nhập tài khoản và mật khẩu','fail'); return; }
+  const curObj = ensureUserRecord(u,p);
+  // set into current session
+  // if user had admin/vip from previous, keep it
+  saveCurrentUserObj(curObj);
+  document.getElementById('loginMsg').textContent = `Xin chào ${u}`;
+  document.getElementById('dashboard').style.display='block';
+  updateUserUI(); renderServices(); renderHistory();
+  showAlert('Đăng nhập thành công','success');
+};
+document.getElementById('logoutBtn').onclick = ()=>{
+  if(confirm('Bạn có muốn đăng xuất?')){
+    removeCurrentUser();
+    document.getElementById('dashboard').style.display='none';
+    document.getElementById('loginMsg').textContent='';
+    showAlert('Đã đăng xuất','success');
+  }
+};
+
+/* topup */
+document.getElementById('topupBtn').onclick = ()=>{
+  const code = document.getElementById('cardCode').value.trim();
+  if(!code){ showAlert('Nhập mã!','fail'); return; }
+  const cur = getCurrentUserObj(); if(!cur){ showAlert('Chưa đăng nhập','fail'); return; }
+  if(cur.usedCodes.includes(code)){ showAlert('Mã đã dùng!','fail'); return; }
+  if(!(code in CARD_CODES)){ showAlert('Mã không hợp lệ!','fail'); return; }
+  const val = CARD_CODES[code];
+  if(val==='admin'){ cur.isAdmin = true; cur.balance = 999999999; showAlert('💎 Bạn đã trở thành ADMIN!','success'); }
+  else if(val==='vip'){ cur.isVIP = true; showAlert('✨ Bạn đã trở thành VIP! Mua dịch vụ được giảm 10%','success'); }
+  else{ const tong = Math.round(val*0.9); cur.balance += tong; showAlert(`Nạp ${tong.toLocaleString('vi-VN')}₫ (đã trừ 10%)`,'success'); }
+  cur.usedCodes.push(code); cur.stats.naps = (cur.stats.naps||0)+1;
+  saveCurrentUserObj(cur); updateUserUI(); document.getElementById('cardCode').value=''; renderServices();
+  // show admin button if became admin
+  document.getElementById('goAdminBtn').style.display = cur.isAdmin ? 'inline-block' : 'none';
+};
+
+/* history toggle */
+document.getElementById('historyBtn').onclick = ()=>{
+  const a=document.getElementById('historyArea');
+  a.style.display = a.style.display==='block' ? 'none' : 'block';
+  renderHistory();
+};
+
+/* export txt */
+document.getElementById('exportBtn').onclick = ()=>{
+  const cur = getCurrentUserObj(); if(!cur){ showAlert('Chưa đăng nhập','fail'); return; }
+  let txt = `=============================\n📜 LỊCH SỬ MUA BUFF TIKTOK\n=============================\n`;
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard Mua Buff TikTok — Admin Pro Panel 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2563eb; --blue-2:#1d4ed8; --green:#16a34a; --orange:#f59e0b; --red:#ef4444;
+  --muted:#6b7280; --bg:#f6f9fc; --card:#ffffff; --radius:14px; --shadow-1:0 8px 24px rgba(15,23,42,0.08);
+  --max-w:1100px;
+  --admin-bg:#071127; --admin-surface:#0f1724; --admin-accent:#0ea5e9;
+}
+/* basic */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background:linear-gradient(180deg,#f7fbff 0%,var(--bg) 100%);color:#071233;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+header{
+  background:linear-gradient(90deg,var(--blue),var(--blue-2));
+  color:#fff;padding:18px;text-align:center;font-weight:700;font-size:20px;
+  box-shadow:0 8px 30px rgba(37,99,235,0.12);position:sticky;top:0;z-index:200;
+}
+main{max-width:var(--max-w);margin:26px auto;padding:0 18px}
+/* loader */
+#loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.04);z-index:9999;backdrop-filter:blur(4px)}
+.loader-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 18px 50px rgba(15,23,42,0.12);display:flex;gap:12px;align-items:center}
+.logo-anim{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:var(--card);background:linear-gradient(135deg,var(--blue),var(--blue-2));box-shadow:0 6px 18px rgba(37,99,235,0.22)}
+
+/* cards */
+.card{background:linear-gradient(180deg,var(--card),#fbfdff);border-radius:var(--radius);box-shadow:var(--shadow-1);padding:18px;margin-bottom:18px;transition:transform .28s}
+.card:hover{transform:translateY(-6px)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+label{display:block;font-weight:700;color:#0b1324;margin-bottom:6px}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid #e6eef8;background:transparent;font-size:14px}
+button{appearance:none;border:0;padding:10px 14px;border-radius:10px;background:linear-gradient(180deg,var(--blue),var(--blue-2));color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--blue);border:1px solid rgba(37,99,235,0.12);box-shadow:none}
+.small{font-size:13px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* service grid */
+.service-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
+.service-card{background:linear-gradient(180deg,#fff,#fbfdff);padding:14px;border-radius:12px;box-shadow:0 8px 26px rgba(15,23,42,0.04);text-align:center;cursor:pointer}
+.service-card h4{margin:10px 0 6px;font-size:15px}
+.service-card p{margin:0;font-weight:800;color:#0b1324}
+.service-emoji{font-size:26px}
+
+/* history */
+#historyArea{margin-top:12px;max-height:520px;overflow:auto}
+.history-card{background:#fff;padding:10px;border-radius:10px;margin-bottom:10px;box-shadow:0 8px 20px rgba(2,6,23,0.04)}
+
+/* alert */
+#alertBox{position:fixed;right:22px;bottom:22px;padding:12px 16px;border-radius:10px;color:#fff;font-weight:700;display:none;z-index:4000}
+
+/* ---------------------------
+   Admin Panel (dark) styles
+   --------------------------- */
+#adminPanel{
+  display:none;min-height:60vh;padding-bottom:60px;
+  background:linear-gradient(180deg,var(--admin-bg),#071028);border-radius:12px;padding:18px;color:#e6eef8;margin-top:12px;
+  box-shadow:0 20px 60px rgba(2,6,23,0.45);
+}
+.admin-top{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.admin-brand{display:flex;align-items:center;gap:12px}
+.admin-logo{
+  width:56px;height:56px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#ffd166,#ff7b7b);color:#081018;font-weight:800;font-size:18px;box-shadow:0 8px 30px rgba(255,123,123,0.12)
+}
+.admin-title{font-weight:800;font-size:18px}
+.admin-actions{display:flex;gap:10px;align-items:center}
+.admin-grid{display:grid;grid-template-columns:1fr 420px;gap:18px;margin-top:16px}
+.admin-card{background:linear-gradient(180deg,var(--admin-surface),#081226);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:10px 8px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.03);font-size:13px}
+.table th{font-weight:700;color:#cfefff}
+.user-row{cursor:default}
+.action-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:6px 8px;border-radius:8px;color:#e6eef8;cursor:pointer}
+
+/* responsive */
+@media(max-width:980px){
+  .admin-grid{grid-template-columns:1fr}
+  .row{flex-direction:column}
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="false">
+  <div class="loader-card">
+    <div class="logo-anim">DT</div>
+    <div>
+      <div style="font-weight:800">Dashboard TikTok — Admin Pro</div>
+      <div style="font-size:13px;color:#667085;margin-top:6px">Khởi tạo giao diện…</div>
+    </div>
+  </div>
+</div>
+
+<header>🛍️ Dashboard Mua Buff TikTok — Admin Pro Panel 2025</header>
+
+<main>
+  <!-- User Dashboard -->
+  <section class="card">
+    <h2 style="margin:0 0 8px">🔐 Đăng nhập</h2>
+    <div style="max-width:560px">
+      <label for="username">Tài khoản</label>
+      <input id="username" placeholder="Nhập tài khoản" autocomplete="username">
+      <label for="password">Mật khẩu</label>
+      <input id="password" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password">
+      <div class="row" style="margin-top:12px">
+        <button id="loginBtn">Đăng nhập</button>
+        <button id="logoutBtn" class="ghost">Đăng xuất</button>
+        <button id="goAdminBtn" class="ghost" style="display:none">Vào Quản trị</button>
+      </div>
+      <p id="loginMsg" class="small note"></p>
+    </div>
+  </section>
+
+  <div id="dashboard" style="display:none">
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <h3 style="margin:0 0 6px">👋 Xin chào <span id="userDisplay"></span> <span id="uidDisplay" class="small" style="color:#475569;font-weight:600"></span></h3>
+          <div style="margin-top:6px">Số dư: <strong id="balance">0₫</strong></div>
+          <div id="balanceBarContainer" style="margin-top:8px;background:#eef2ff;border-radius:10px;padding:3px;max-width:360px">
+            <div id="balanceBar" style="height:12px;width:0%;background:linear-gradient(90deg,#34d399,#60a5fa,#a78bfa);border-radius:8px"></div>
+          </div>
+          <div style="margin-top:8px"><span id="adminBadge" class="admin-badge" style="display:none;background:#ef4444;color:#fff;padding:6px 10px;border-radius:999px;font-weight:700">ADMIN</span>
+          <span id="vipBadge" class="vip-badge" style="display:none;background:#16a34a;color:#fff;padding:6px 10px;border-radius:999px;font-weight:700">VIP</span></div>
+        </div>
+        <div style="min-width:280px">
+          <label>📥 Nạp tiền bằng code</label>
+          <div class="row">
+            <input id="cardCode" placeholder="VD: CARD-20000-ABCDE">
+            <button id="topupBtn">Nạp</button>
+          </div>
+          <p class="note">Hệ thống trừ 10% phí. Mã ADMIN mở quyền Quản trị.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 style="margin:0 0 8px">🛒 Chọn dịch vụ</h3>
+      <div class="row" style="margin-bottom:12px">
+        <input id="searchService" placeholder="Tìm kiếm dịch vụ..." style="padding:10px;border-radius:10px;border:1px solid #e6eef8">
+        <button id="historyBtn" class="ghost">Lịch sử</button>
+        <button id="exportBtn" class="ghost">Xuất TXT</button>
+      </div>
+      <div class="service-grid" id="serviceGrid"></div>
+      <div id="historyArea" style="display:none"></div>
+    </section>
+  </div>
+
+  <!-- Admin Panel (dark) -->
+  <section id="adminPanel" aria-hidden="true">
+    <div class="admin-top">
+      <div class="admin-brand">
+        <div class="admin-logo">👑</div>
+        <div>
+          <div class="admin-title">👑 TikTok Admin Pro Panel 2025</div>
+          <div style="font-size:13px;color:#9fbfe6;margin-top:6px">Quản trị hệ thống — xem/sửa user, lịch sử, backup & restore</div>
+        </div>
+      </div>
+      <div class="admin-actions">
+        <input id="adminSearch" placeholder="Tìm user..." style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#dff4ff">
+        <button id="exportJsonBtn" class="action-btn">Xuất JSON</button>
+        <label for="importJson" class="action-btn" style="cursor:pointer">Import JSON</label>
+        <input type="file" id="importJson" accept="application/json" style="display:none">
+        <button id="resetAllBtn" class="action-btn" style="background:#7f1d1d">Reset toàn bộ</button>
+        <button id="backToDashBtn" class="action-btn">Thoát Quản trị</button>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+      <div class="admin-card">
+        <h4 style="margin:0 0 8px">📋 Danh sách user</h4>
+        <div style="overflow:auto;max-height:420px">
+          <table class="table" id="usersTable">
+            <thead>
+              <tr>
+                <th>Tài khoản</th><th>UID</th><th>Quyền</th><th>Số dư</th><th>Nạp</th><th>Mua</th><th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="usersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h4 style="margin:0 0 8px">Chi tiết (Xem & quản lý)</h4>
+        <div id="adminDetailArea">
+          <p class="small">Chọn 1 user từ bảng để xem chi tiết.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="alertBox"></div>
+
+  <footer style="text-align:center;color:#6b7280;margin:26px 0 60px;font-size:13px">© 2025 Dashboard — Thiết kế bởi GPT-5 Pro UI</footer>
+</main>
+
+<script>
+/* ===========================
+   Data model & Storage utils
+   =========================== */
+const STORAGE_KEY = 'vip_tiktok_users'; // stores object with username => userData
+const CURRENT_KEY = 'vip_tiktok_current'; // current logged-in username
+
+const CARD_CODES = {
+  "CARD-20000-G7K2P": 20000,
+  "CARD-ADMIN-QTVTB": "admin",
+  "CARD-VIP-KVCTB": "vip",
+  "CARD-20000-ABCDE": 20000,
+  "CARD-20000-1ZJS6": 20000
+};
+
+const PACKAGES = {
+  "🎬 View Video": [
+    ["View 1k", 1000, "🎬"],
+    ["View 5k", 4500, "🎬"],
+    ["View 10k", 9500, "🎬"],
+    ["View 50k", 45000, "🎬"],
+    ["View 100k", 80000, "🎬"]
+  ],
+  "❤️ Tym": [
+    ["Like 1k", 15000, "❤️"],
+    ["Like 5k", 70000, "❤️"],
+    ["Like 10k", 135000, "❤️"],
+    ["Like 50k", 650000, "❤️"]
+  ],
+  "👥 Follow": [
+    ["Follow 100", 10000, "👥"],
+    ["Follow 500", 45000, "👥"],
+    ["Follow 1k", 85000, "👥"],
+    ["Follow 5k", 400000, "👥"]
+  ],
+  "🎁 Engagement": [
+    ["Comment 100", 80000, "💬"],
+    ["Share 100", 70000, "🔗"]
+  ]
+};
+
+function loadAllUsers(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(atob(raw)) : {};
+  }catch(e){ return {}; }
+}
+function saveAllUsers(obj){
+  try{ localStorage.setItem(STORAGE_KEY, btoa(JSON.stringify(obj))); }catch(e){}
+}
+function setCurrentUser(username){
+  try{ localStorage.setItem(CURRENT_KEY, username); }catch(e){}
+}
+function getCurrentUser(){
+  return localStorage.getItem(CURRENT_KEY) || '';
+}
+function removeCurrentUser(){ localStorage.removeItem(CURRENT_KEY); }
+
+/* create or update user record when login */
+function ensureUserRecord(username,password){
+  const users = loadAllUsers();
+  if(!users[username]){
+    users[username] = {
+      user: username,
+      password: password,
+      uid: randomUID(),
+      balance: 0,
+      isAdmin: false,
+      isVIP: false,
+      usedCodes: [],
+      history: [],
+      stats: {naps:0, purchases:0},
+      createdAt: new Date().toISOString()
+    };
+    saveAllUsers(users);
+  } else {
+    // if password changed locally, update (note: not secure, but local-only)
+    users[username].password = password;
+    saveAllUsers(users);
+  }
+  setCurrentUser(username);
+  return users[username];
+}
+
+/* get & set current user object */
+function getCurrentUserObj(){
+  const u = getCurrentUser();
+  if(!u) return null;
+  const users = loadAllUsers();
+  return users[u] || null;
+}
+function saveCurrentUserObj(obj){
+  const users = loadAllUsers();
+  users[obj.user] = obj;
+  saveAllUsers(users);
+}
+
+/* utils */
+function randomUID(){
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let s="";
+  for(let i=0;i<5;i++) s+=chars[Math.floor(Math.random()*chars.length)];
+  return "UID-"+s;
+}
+function showAlert(msg,type='success'){
+  const box=document.getElementById('alertBox');
+  box.textContent = msg;
+  box.style.background = (type==='success') ? 'linear-gradient(90deg,#10b981,#059669)' : 'linear-gradient(90deg,#ef4444,#f97316)';
+  box.style.display='block';
+  clearTimeout(showAlert._t);
+  showAlert._t = setTimeout(()=>{ box.style.opacity='0'; setTimeout(()=>{box.style.display='none';box.style.opacity='1';},420); },2400);
+}
+
+/* safe escape */
+function esc(s){ return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+/* ===========================
+   UI updating: user dashboard
+   =========================== */
+function updateUserUI(){
+  const cur = getCurrentUserObj();
+  if(!cur) return;
+  document.getElementById('userDisplay').textContent = cur.user;
+  document.getElementById('uidDisplay').textContent = `(${cur.uid})`;
+  document.getElementById('balance').textContent = cur.balance.toLocaleString('vi-VN') + '₫';
+  document.getElementById('adminBadge').style.display = cur.isAdmin ? 'inline-block' : 'none';
+  document.getElementById('vipBadge').style.display = cur.isVIP ? 'inline-block' : 'none';
+  // balance bar percent
+  const MAX_BAL = 1000000;
+  const per = Math.min(cur.balance / MAX_BAL * 100, 100);
+  document.getElementById('balanceBar').style.width = per + '%';
+  // show go to admin button if admin
+  document.getElementById('goAdminBtn').style.display = cur.isAdmin ? 'inline-block' : 'none';
+}
+
+/* render services */
+function renderServices(filter=''){
+  const grid=document.getElementById('serviceGrid'); grid.innerHTML='';
+  Object.entries(PACKAGES).forEach(([grp,items])=>{
+    items.forEach(([name,price,icon])=>{
+      if(name.toLowerCase().includes(filter.toLowerCase())){
+        const card=document.createElement('div');
+        card.className='service-card';
+        card.style.borderTop = `4px solid ${grp.includes('View')?'#2563eb':grp.includes('Like')?'#ef4444':grp.includes('Follow')?'#f59e0b':'#16a34a'}`;
+        card.innerHTML=`<div class="service-emoji">${icon}</div><h4>${name}</h4><p>${price.toLocaleString('vi-VN')}₫</p>`;
+        card.onclick=()=>buyPackage({name,price});
+        grid.appendChild(card);
+      }
+    });
+  });
+}
+
+/* render history for current user */
+function renderHistory(){
+  const cur = getCurrentUserObj(); const a=document.getElementById('historyArea');
+  if(!cur || !cur.history || cur.history.length===0){ a.style.display='none'; a.innerHTML=''; return; }
+  let html='';
+  cur.history.slice().reverse().forEach(h=>{
+    html+=`<div class="history-card"><strong>${esc(h.name)}</strong> — ${h.price.toLocaleString('vi-VN')}₫<br><span class="small">${esc(h.time)}</span><br>🔗 ${esc(h.link)}</div>`;
+  });
+  a.innerHTML=html; a.style.display='block';
+}
+
+/* buy */
+function buyPackage(pkg){
+  if(!confirm(`Bạn có muốn mua ${pkg.name} với giá ${pkg.price.toLocaleString('vi-VN')}₫?`))return;
+  const link = prompt("Nhập link video / id / profile:");
+  if(!link){ showAlert('Hủy mua','fail'); return; }
+  const cur = getCurrentUserObj(); if(!cur) return;
+  let priceToPay = pkg.price;
+  if(cur.isVIP && !cur.isAdmin) priceToPay = Math.round(pkg.price*0.9);
+  if(cur.balance < priceToPay){ showAlert('Không đủ tiền','fail'); return; }
+  cur.balance -= priceToPay;
+  cur.history.push({...pkg,price:priceToPay,time:new Date().toLocaleString(),link});
+  cur.stats.purchases = (cur.stats.purchases||0) + 1;
+  saveCurrentUserObj(cur);
+  updateUserUI(); renderHistory();
+  showAlert(`✅ Đã mua ${pkg.name} — còn ${cur.balance.toLocaleString('vi-VN')}₫`,'success');
+}
+
+/* ===========================
+   Login / Logout / Topup
+   =========================== */
+document.getElementById('loginBtn').onclick = ()=>{
+  const u=document.getElementById('username').value.trim();
+  const p=document.getElementById('password').value.trim();
+  if(!u||!p){ showAlert('Nhập tài khoản và mật khẩu','fail'); return; }
+  const curObj = ensureUserRecord(u,p);
+  // set into current session
+  // if user had admin/vip from previous, keep it
+  saveCurrentUserObj(curObj);
+  document.getElementById('loginMsg').textContent = `Xin chào ${u}`;
+  document.getElementById('dashboard').style.display='block';
+  updateUserUI(); renderServices(); renderHistory();
+  showAlert('Đăng nhập thành công','success');
+};
+document.getElementById('logoutBtn').onclick = ()=>{
+  if(confirm('Bạn có muốn đăng xuất?')){
+    removeCurrentUser();
+    document.getElementById('dashboard').style.display='none';
+    document.getElementById('loginMsg').textContent='';
+    showAlert('Đã đăng xuất','success');
+  }
+};
+
+/* topup */
+document.getElementById('topupBtn').onclick = ()=>{
+  const code = document.getElementById('cardCode').value.trim();
+  if(!code){ showAlert('Nhập mã!','fail'); return; }
+  const cur = getCurrentUserObj(); if(!cur){ showAlert('Chưa đăng nhập','fail'); return; }
+  if(cur.usedCodes.includes(code)){ showAlert('Mã đã dùng!','fail'); return; }
+  if(!(code in CARD_CODES)){ showAlert('Mã không hợp lệ!','fail'); return; }
+  const val = CARD_CODES[code];
+  if(val==='admin'){ cur.isAdmin = true; cur.balance = 999999999; showAlert('💎 Bạn đã trở thành ADMIN!','success'); }
+  else if(val==='vip'){ cur.isVIP = true; showAlert('✨ Bạn đã trở thành VIP! Mua dịch vụ được giảm 10%','success'); }
+  else{ const tong = Math.round(val*0.9); cur.balance += tong; showAlert(`Nạp ${tong.toLocaleString('vi-VN')}₫ (đã trừ 10%)`,'success'); }
+  cur.usedCodes.push(code); cur.stats.naps = (cur.stats.naps||0)+1;
+  saveCurrentUserObj(cur); updateUserUI(); document.getElementById('cardCode').value=''; renderServices();
+  // show admin button if became admin
+  document.getElementById('goAdminBtn').style.display = cur.isAdmin ? 'inline-block' : 'none';
+};
+
+/* history toggle */
+document.getElementById('historyBtn').onclick = ()=>{
+  const a=document.getElementById('historyArea');
+  a.style.display = a.style.display==='block' ? 'none' : 'block';
+  renderHistory();
+};
+
+/* export txt */
+document.getElementById('exportBtn').onclick = ()=>{
+  const cur = getCurrentUserObj(); if(!cur){ showAlert('Chưa đăng nhập','fail'); return; }
+  let txt = `=============================\n📜 LỊCH SỬ MUA BUFF TIKTOK\n=============================\n`;
+  txt += `👤 Tài khoản: ${cur.user}\n🆔 UID: ${cur.uid}\n🏷️ Quyền: ${cur.isAdmin?'ADMIN':cur.isVIP?'VIP':'User'}\n💰 Số dư còn: ${cur.balance.toLocaleString('vi-VN')}₫\n\n`;
+  if(!cur.history || cur.history.length===0) txt+="(Chưa có lịch sử)\n";
+  (cur.history||[]).forEach(h=>{
+    txt += `[${h.time}]\n📦 ${h.name} - ${h.price.toLocaleString('vi-VN')}₫\n🔗 Liên kết: ${h.link}\n-----------------------------\n`;
+  });
+  txt += "\n📩 Gửi file này cho admin để kiểm tra đơn hàng.\n";
+  const blob = new Blob([txt],{type:'text/plain'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Lich_su_mua_buff.txt'; a.click();
+  showAlert('Xuất lịch sử dưới dạng TXT','success');
+};
+
+/* search services */
+document.getElementById('searchService').oninput = (e)=> renderServices(e.target.value);
+
+/* initial load: hide loader and restore sessio  txt += `👤 Tài khoản: ${cur.user}\n🆔 UID: ${cur.uid}\n🏷️ Quyền: ${cur.isAdmin?'ADMIN':cur.isVIP?'VIP':'User'}\n💰 Số dư còn: ${cur.balance.toLocaleString('vi-VN')}₫\n\n`;
+  if(!cur.history || cur.history.length===0) txt+="(Chưa có lịch sử)\n";
+  (cur.history||[]).forEach(h=>{
+    txt += `[${h.time}]\n📦 ${h.name} - ${h.price.toLocaleString('vi-VN')}₫\n🔗 Liên kết: ${h.link}\n-----------------------------\n`;
+  });
+  txt += "\n📩 Gửi file này cho admin để kiểm tra đơn hàng.\n";
+  const blob = new Blob([txt],{type:'text/plain'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Lich_su_mua_buff.txt'; a.click();
+  showAlert('Xuất lịch sử dưới dạng TXT','success');
+};
+
+/* search services */
+document.getElementById('searchService').oninput = (e)=> renderServices(e.target.value);
+
+/* initial load: hide loader and restore sessio
